@@ -12,8 +12,8 @@
         <url>https://github.com/cesardl/facultad-sample-app</url>
     </scm>
     <ciManagement>
-        <system>Travis-ci</system>
-        <url>https://travis-ci.org/cesardl/facultad-sample-app</url>
+        <system>GitHub Actions</system>
+        <url>https://github.com/cesardl/facultad-sample-app/actions</url>
     </ciManagement>
     <issueManagement>
         <system>Github</system>
