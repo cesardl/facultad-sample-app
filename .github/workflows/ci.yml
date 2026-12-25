@@ -29,9 +29,10 @@ jobs:
 
       # SonarCloud, master only - matches the old Travis behavior
       # (`if [ "$TRAVIS_BRANCH" = "master" ]; then sonar-scanner; fi`).
-      # Reads sonar-project.properties, same as the old sonar-scanner CLI did.
+      # sonar-maven-plugin (pinned in pom.xml) reads its config from pom.xml
+      # properties, not a sonar-project.properties file.
       - name: SonarCloud scan
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        uses: SonarSource/sonarqube-scan-action@v8
+        run: mvn -B sonar:sonar
