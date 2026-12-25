@@ -1,10 +1,10 @@
 package org.sanmarcux.view;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.sanmarcux.beans.Student;
 import org.sanmarcux.beans.Teacher;
 import org.sanmarcux.controller.DialogAction;
@@ -12,8 +12,8 @@ import org.sanmarcux.controller.StudentController;
 import org.sanmarcux.controller.TeacherController;
 import org.sanmarcux.util.ResourceBundleHelper;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
@@ -25,7 +25,7 @@ import static org.sanmarcux.PojoFake.fakeStudent;
 // Now that JDialogStudent takes its dependencies via constructor (see
 // JDialogFormBase), it's constructed directly with mocks - no Spring context
 // or embedded DB needed for a validation-logic unit test.
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class JDialogStudentTest {
 
     @Mock
@@ -37,7 +37,7 @@ public class JDialogStudentTest {
 
     private JDialogStudent dialog;
 
-    @Before
+    @BeforeEach
     public void setup() {
         when(teacherController.getNames()).thenReturn(new Teacher[0]);
         when(bundle.getString(anyString())).thenReturn("empty code");

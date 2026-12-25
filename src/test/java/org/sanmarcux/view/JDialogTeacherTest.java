@@ -1,18 +1,18 @@
 package org.sanmarcux.view;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.sanmarcux.beans.Teacher;
 import org.sanmarcux.controller.DialogAction;
 import org.sanmarcux.controller.TeacherController;
 import org.sanmarcux.util.FormSupport;
 import org.sanmarcux.util.ResourceBundleHelper;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
@@ -26,7 +26,7 @@ import static org.sanmarcux.PojoFake.fakeTeacher;
 // or embedded DB needed for a validation-logic unit test. FormSupport is a
 // real instance (not a mock): its regex is exactly what this test exercises
 // for the email-format cases.
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class JDialogTeacherTest {
 
     @Mock
@@ -36,7 +36,7 @@ public class JDialogTeacherTest {
 
     private JDialogTeacher dialog;
 
-    @Before
+    @BeforeEach
     public void setup() {
         when(bundle.getString(anyString())).thenReturn("empty code");
 
