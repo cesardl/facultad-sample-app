@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history improves Sonar's new-code analysis
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # The Swing/AWT view tests instantiate real components, so they need a
+      # display - same requirement Travis had, same fix (xvfb-run).
+      - name: Build and test
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          xvfb-run -a mvn -B clean verify
+
+      # SonarCloud, master only - matches the old Travis behavior
+      # (`if [ "$TRAVIS_BRANCH" = "master" ]; then sonar-scanner; fi`).
+      # sonar-maven-plugin (pinned in pom.xml) reads its config from pom.xml
+      # properties, not a sonar-project.properties file.
+      - name: SonarCloud scan
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: mvn -B sonar:sonar

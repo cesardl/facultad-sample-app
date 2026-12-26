@@ -1,8 +1,8 @@
 package org.sanmarcux.dao.impl;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.sanmarcux.beans.Student;
 import org.sanmarcux.beans.etc.Gender;
 import org.sanmarcux.dao.StudentDAO;
@@ -14,7 +14,7 @@ import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
 
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.sanmarcux.PojoFake.*;
 
 public class StudentDAOImplTest {
@@ -22,7 +22,7 @@ public class StudentDAOImplTest {
     private StudentDAO dao;
     private EmbeddedDatabase db;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         // creates an HSQL in-memory database populated from default scripts
         // classpath:schema.sql and classpath:data.sql
@@ -49,9 +49,9 @@ public class StudentDAOImplTest {
         assertNotNull(result);
     }
 
-    @Test(expected = EmptyResultDataAccessException.class)
+    @Test
     public void testEmptyResultSelectByCode() {
-        dao.selectByCode("xxxxx");
+        assertThrows(EmptyResultDataAccessException.class, () -> dao.selectByCode("xxxxx"));
     }
 
     @Test
@@ -75,7 +75,7 @@ public class StudentDAOImplTest {
         assertEquals(ADDRESS, entity.getAddress());
     }
 
-    @Test(expected = DataIntegrityViolationException.class)
+    @Test
     public void testInsertDuplicateCodeViolatesUniqueConstraint() {
         // corner case: two inserts racing for the same student code -
         // the UNIQUE constraint on cod_alum is the actual defense, not the
@@ -83,7 +83,7 @@ public class StudentDAOImplTest {
         Student student = fakeStudent();
         student.setCode("200004"); // already used by the seed data
 
-        dao.insert(student);
+        assertThrows(DataIntegrityViolationException.class, () -> dao.insert(student));
     }
 
     @Test
@@ -122,7 +122,7 @@ public class StudentDAOImplTest {
         assertEquals(Gender.FEMALE, entity.getGender());
     }
 
-    @Test(expected = EmptyResultDataAccessException.class)
+    @Test
     public void testDelete() {
         Student student = new Student();
         student.setCode("200004");
@@ -130,7 +130,7 @@ public class StudentDAOImplTest {
         int result = dao.delete(student);
         assertEquals(1, result);
 
-        dao.selectByCode("200004");
+        assertThrows(EmptyResultDataAccessException.class, () -> dao.selectByCode("200004"));
     }
 
     @Test
@@ -139,7 +139,7 @@ public class StudentDAOImplTest {
         assertEquals(5, result);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         db.shutdown();
     }

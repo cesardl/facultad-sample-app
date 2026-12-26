@@ -1,13 +1,13 @@
--- MySQL dump 10.13  Distrib 5.7.13, for Win32 (AMD64)
+-- MySQL dump 10.13  Distrib 9.7.4, for Linux (x86_64)
 --
 -- Host: localhost    Database: facultad
 -- ------------------------------------------------------
--- Server version	5.6.33
+-- Server version	9.7.4
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
 /*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
 /*!40103 SET TIME_ZONE='+00:00' */;
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
@@ -21,21 +21,21 @@
 
 DROP TABLE IF EXISTS `alumno`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `alumno` (
-  `id_alum` int(11) NOT NULL AUTO_INCREMENT,
+  `id_alum` int NOT NULL AUTO_INCREMENT,
   `cod_alum` varchar(8) NOT NULL,
   `nom_alum` varchar(255) NOT NULL,
   `nacimiento_alum` date NOT NULL,
   `sexo_alum` enum('MALE','FEMALE') NOT NULL,
   `direc_alum` varchar(255) NOT NULL,
   `telef_alum` varchar(9) DEFAULT '',
-  `profesor_id_prof` int(11) NOT NULL,
+  `profesor_id_prof` int NOT NULL,
   PRIMARY KEY (`id_alum`),
   UNIQUE KEY `cod_alum` (`cod_alum`),
   KEY `fk_alumno_profesor` (`profesor_id_prof`),
   CONSTRAINT `fk_alumno_profesor` FOREIGN KEY (`profesor_id_prof`) REFERENCES `profesor` (`id_prof`) ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -54,16 +54,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `profesor`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `profesor` (
-  `id_prof` int(11) NOT NULL AUTO_INCREMENT,
+  `id_prof` int NOT NULL AUTO_INCREMENT,
   `cod_prof` varchar(8) NOT NULL,
   `nom_prof` varchar(255) NOT NULL,
   `nacimiento_prof` date NOT NULL,
   `email_prof` varchar(45) NOT NULL,
   PRIMARY KEY (`id_prof`),
   UNIQUE KEY `cod_prof` (`cod_prof`)
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -85,4 +85,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2019-10-27 20:40:32
+-- Dump completed on 2026-12-25 18:00:00

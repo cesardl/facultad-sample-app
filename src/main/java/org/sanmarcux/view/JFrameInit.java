@@ -28,6 +28,7 @@ public class JFrameInit extends javax.swing.JFrame {
         this.panelTeacher = panelTeacher;
         this.dialogAbout = dialogAbout;
         initComponents();
+        setIconImage(new ImageIcon(getClass().getResource("/images/app_icon.png")).getImage());
     }
 
     /**

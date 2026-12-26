@@ -16,7 +16,7 @@ mvn test -Dtest=StudentDAOImplTest#testInsert   # one method
 ```
 
 - **Requires JDK 8.** The code uses `javax.annotation.PostConstruct`, which was removed from the JDK in 11; on JDK 11+ compilation fails with `cannot find symbol ... PostConstruct`. (This machine's default is JDK 11 — point `JAVA_HOME` at a JDK 8 first.)
-- The view tests instantiate real Swing components, so they need a display. CI runs `xvfb-run mvn clean verify` (see `.travis.yml`); on a headless Linux box do the same.
+- The view tests instantiate real Swing components, so they need a display. CI runs `xvfb-run mvn clean verify` (see `.github/workflows/ci.yml`); on a headless Linux box do the same.
 - `mvn package` also produces `target/facultad-distribution.{zip,tar.gz}` via `src/assembly/distribution.xml`.
 
 ## Running the app

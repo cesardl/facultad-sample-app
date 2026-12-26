@@ -1,11 +1,11 @@
 package org.sanmarcux.view;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.sanmarcux.beans.Student;
 import org.sanmarcux.beans.etc.Gender;
 import org.sanmarcux.controller.DialogAction;
@@ -17,7 +17,7 @@ import org.sanmarcux.util.ResourceBundleHelper;
 import javax.swing.table.DefaultTableModel;
 import java.util.Date;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
@@ -28,7 +28,7 @@ import static org.sanmarcux.PojoFake.fakeStudent;
 // Now that JPanelStudent takes its dependencies via constructor (see
 // JPanelBase), it's constructed directly with mocks - no Spring context or
 // embedded DB needed for a panel-logic unit test.
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class JPanelStudentTest {
 
     @Mock
@@ -48,7 +48,7 @@ public class JPanelStudentTest {
 
     private JPanelStudent panel;
 
-    @Before
+    @BeforeEach
     public void setup() {
         when(studentController.getAll()).thenReturn(new Object[0][6]);
         when(bundle.getString(anyString())).thenReturn("");

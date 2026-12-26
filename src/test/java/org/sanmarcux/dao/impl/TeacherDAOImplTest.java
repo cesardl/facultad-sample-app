@@ -1,8 +1,8 @@
 package org.sanmarcux.dao.impl;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.sanmarcux.beans.Teacher;
 import org.sanmarcux.dao.TeacherDAO;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -13,7 +13,7 @@ import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
 
 import java.util.List;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.sanmarcux.PojoFake.*;
 
 public class TeacherDAOImplTest {
@@ -21,7 +21,7 @@ public class TeacherDAOImplTest {
     private TeacherDAO dao;
     private EmbeddedDatabase db;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         // creates an HSQL in-memory database populated from default scripts
         // classpath:schema.sql and classpath:data.sql
@@ -73,7 +73,7 @@ public class TeacherDAOImplTest {
         assertEquals(EMAIL, entity.getEmail());
     }
 
-    @Test(expected = DataIntegrityViolationException.class)
+    @Test
     public void testInsertDuplicateCodeViolatesUniqueConstraint() {
         // corner case: two inserts racing for the same teacher code -
         // the UNIQUE constraint on cod_prof is the actual defense, not the
@@ -81,7 +81,7 @@ public class TeacherDAOImplTest {
         Teacher teacher = fakeTeacher();
         teacher.setCode("212963"); // already used by the seed data
 
-        dao.insert(teacher);
+        assertThrows(DataIntegrityViolationException.class, () -> dao.insert(teacher));
     }
 
     @Test
@@ -124,7 +124,7 @@ public class TeacherDAOImplTest {
         assertEquals(3, result);
     }
 
-    @Test(expected = EmptyResultDataAccessException.class)
+    @Test
     public void testDelete() {
         Teacher teacher = new Teacher();
         teacher.setCode("212963");
@@ -132,7 +132,7 @@ public class TeacherDAOImplTest {
         int result = dao.delete(teacher);
         assertEquals(1, result);
 
-        dao.selectByCode("212963");
+        assertThrows(EmptyResultDataAccessException.class, () -> dao.selectByCode("212963"));
     }
 
     @Test
@@ -141,7 +141,7 @@ public class TeacherDAOImplTest {
         assertEquals(3, result);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         db.shutdown();
     }
